@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440" />
+    <title>WonderCalc</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Plus Jakarta Sans', sans-serif; }
+      
+      /* Custom scrollbar for sidebar */
+      .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+      }
+      .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+
+      /* Standard Fade Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .animate-fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+
+      /* Slide Down Animation (Sheet Effect) */
+      @keyframes slideDown {
+        from {
+          transform: translateY(-100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .animate-slide-down {
+        animation: slideDown 0.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+      }
+      
+      /* Brutalist / Mask Animations - Snappy & Weighted */
+      @keyframes slideUpMask {
+        0% { transform: translateY(110%); opacity: 0; }
+        100% { transform: translateY(0); opacity: 1; }
+      }
+
+      .animate-mask-up {
+        animation: slideUpMask 1s cubic-bezier(0.075, 0.82, 0.165, 1) forwards;
+      }
+      
+      /* Block Reveal Animation */
+      @keyframes blockReveal {
+        0% { width: 0%; left: 0; }
+        50% { width: 100%; left: 0; }
+        51% { width: 100%; left: auto; right: 0; }
+        100% { width: 0%; left: auto; right: 0; }
+      }
+
+      .animate-block-reveal {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        background: #a3e635; /* lime-400 */
+        animation: blockReveal 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+      }
+
+      @keyframes scaleIn {
+        0% { transform: scale(0.95); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      .animate-scale-in {
+        animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .delay-100 { animation-delay: 100ms; }
+      .delay-200 { animation-delay: 200ms; }
+      .delay-300 { animation-delay: 300ms; }
+      .delay-500 { animation-delay: 500ms; }
+      .delay-700 { animation-delay: 700ms; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.6",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body class="bg-[#0C0C0E] text-white antialiased selection:bg-lime-400 selection:text-black">
+    <div id="root"></div>
+  </body>
+</html>
